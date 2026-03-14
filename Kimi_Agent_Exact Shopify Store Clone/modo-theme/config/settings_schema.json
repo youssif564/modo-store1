@@ -1,0 +1,77 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Modo",
+    "theme_version": "1.0.0",
+    "theme_author": "Shopify Developer",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "colors_text",
+        "default": "#000000",
+        "label": "Text color"
+      },
+      {
+        "type": "color",
+        "id": "colors_background",
+        "default": "#FFFFFF",
+        "label": "Background color"
+      },
+      {
+        "type": "color",
+        "id": "colors_primary",
+        "default": "#000000",
+        "label": "Primary color"
+      },
+      {
+        "type": "color",
+        "id": "colors_sale",
+        "default": "#FF0000",
+        "label": "Sale price color"
+      },
+      {
+        "type": "color",
+        "id": "colors_sale_badge",
+        "default": "#000000",
+        "label": "Sale badge background"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "default": "helvetica_n4",
+        "label": "Headings"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "default": "helvetica_n4",
+        "label": "Body text"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Social accounts"
+      },
+      {
+        "type": "text",
+        "id": "social_whatsapp",
+        "label": "WhatsApp",
+        "default": "201220597999"
+      }
+    ]
+  }
+]

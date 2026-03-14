@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - Modo</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-wrapper">
+      <nav class="header-nav">
+        <ul class="header-menu">
+          <li><a href="index.html" class="header-menu-item">Home</a></li>
+          <li><a href="catalog.html" class="header-menu-item">Catalog</a></li>
+          <li><a href="contact.html" class="header-menu-item">Contact</a></li>
+          <li class="has-dropdown">
+            <a href="collections.html" class="header-menu-item">Shop by collection</a>
+            <div class="dropdown">
+              <ul class="dropdown-menu">
+                <li><a href="collection-belts.html">Belts</a></li>
+                <li><a href="collection-earbuds.html">Earbuds</a></li>
+                <li><a href="collection-hats.html">Hats</a></li>
+                <li><a href="collection-iphone.html">iPhone Accessories</a></li>
+                <li><a href="collection-men.html">Men's Accessories</a></li>
+                <li><a href="collection-shavers.html">Shavers</a></li>
+                <li><a href="collection-wallets.html">Wallets</a></li>
+                <li><a href="collection-watches.html">Watches</a></li>
+                <li><a href="collection-women.html">Women's Accessories</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-logo">
+        <a href="index.html" class="logo-link">
+          <span class="logo-text">Modo</span>
+        </a>
+      </div>
+      <div class="header-icons">
+        <button class="header-icon search-icon" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+        <a href="login.html" class="header-icon account-icon" aria-label="Account">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+        <a href="cart.html" class="header-icon cart-icon" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="language-selector">
+      <span class="language-label">Language:</span>
+      <div class="language-options">
+        <button class="language-btn active">English</button>
+        <a href="#" class="language-btn">العربية</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <nav class="mobile-nav">
+      <ul class="mobile-menu-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html">Catalog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="collections.html">Shop by collection</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Register Section -->
+  <main>
+    <section class="auth-section">
+      <div class="auth-container">
+        <h1 class="auth-title">Create Account</h1>
+        <form class="auth-form" onsubmit="event.preventDefault(); alert('Account creation coming soon!');">
+          <div class="auth-field">
+            <label for="FirstName" class="auth-label">First Name</label>
+            <input type="text" id="FirstName" name="first_name" class="auth-input">
+          </div>
+          <div class="auth-field">
+            <label for="LastName" class="auth-label">Last Name</label>
+            <input type="text" id="LastName" name="last_name" class="auth-input">
+          </div>
+          <div class="auth-field">
+            <label for="Email" class="auth-label">Email</label>
+            <input type="email" id="Email" name="email" class="auth-input" required>
+          </div>
+          <div class="auth-field">
+            <label for="Password" class="auth-label">Password</label>
+            <input type="password" id="Password" name="password" class="auth-input" required>
+          </div>
+          <button type="submit" class="auth-submit">Create Account</button>
+          <div class="auth-links">
+            <a href="login.html">Already have an account? Sign in</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="page-width">
+      <div class="footer-content">
+        <div class="footer-newsletter">
+          <h3 class="newsletter-title">Get on the list</h3>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+            <div class="newsletter-field">
+              <input type="email" class="newsletter-input" placeholder="Email" required>
+              <button type="submit" class="newsletter-button">OK</button>
+            </div>
+          </form>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-copyright">
+            &copy; 2026 <a href="index.html">Modo</a>
+          </div>
+          <div class="footer-links">
+            <a href="terms.html" class="footer-link">Terms and Policies</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <div class="whatsapp-float">
+    <a href="https://wa.me/201220597999" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" width="60" height="60">
+        <path fill="#25D366" d="M16 0C7.16 0 0 7.16 0 16c0 2.82.73 5.46 2.02 7.76L0 32l8.36-2.19A15.9 15.9 0 0016 32c8.84 0 16-7.16 16-16S24.84 0 16 0z"/>
+        <path fill="#FFF" d="M24.6 21.42c-.33.93-1.66 1.7-2.3 1.8-.62.1-1.2.14-2.1-.1-.48-.14-1.1-.35-1.88-.68-3.32-1.4-5.48-4.68-5.65-4.9-.16-.2-1.35-1.8-1.35-3.43 0-1.63.85-2.42 1.15-2.75.3-.33.66-.42.88-.42.22 0 .44 0 .63.0.2.0.48-.08.74.57.27.66.92 2.28 1 2.44.1.16.14.35.03.57-.1.21-.16.35-.32.53-.16.18-.33.38-.47.5-.16.14-.32.3-.14.6.18.29.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.5 1.53.32.15.5.13.69-.08.18-.2.8-.93 1.01-1.25.22-.32.43-.26.72-.16.3.1 1.9.9 2.23 1.06.33.16.55.24.63.38.08.14.08.8-.25 1.73z"/>
+      </svg>
+    </a>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<section class="customer-login">
+  <div class="page-width">
+    <div class="customer-login__container">
+      <h1 class="customer-login__title">Login</h1>
+      
+      {% form 'customer_login', class: 'customer-login__form' %}
+        {% if form.errors %}
+          <div class="customer-login__errors">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+        
+        <div class="customer-login__field">
+          <label for="CustomerEmail" class="customer-login__label">Email</label>
+          <input
+            type="email"
+            id="CustomerEmail"
+            name="customer[email]"
+            class="customer-login__input"
+            autocomplete="email"
+            required
+          >
+        </div>
+        
+        <div class="customer-login__field">
+          <label for="CustomerPassword" class="customer-login__label">Password</label>
+          <input
+            type="password"
+            id="CustomerPassword"
+            name="customer[password]"
+            class="customer-login__input"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+        
+        <button type="submit" class="customer-login__submit button button--primary">
+          Sign In
+        </button>
+        
+        <div class="customer-login__links">
+          <a href="{{ routes.account_register_url }}">Create account</a>
+          <a href="#recover">Forgot password?</a>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+<style>
+.customer-login {
+  padding: 60px 0;
+}
+
+.customer-login__container {
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+.customer-login__title {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 30px;
+  color: #000000;
+}
+
+.customer-login__errors {
+  padding: 15px;
+  background: #f8d7da;
+  color: #721c24;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.customer-login__field {
+  margin-bottom: 20px;
+}
+
+.customer-login__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #000000;
+}
+
+.customer-login__input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #e5e5e5;
+  font-size: 14px;
+}
+
+.customer-login__input:focus {
+  outline: none;
+  border-color: #000000;
+}
+
+.customer-login__submit {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.customer-login__links {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.customer-login__links a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 768px) {
+  .customer-login__title {
+    font-size: 24px;
+  }
+  
+  .customer-login__links {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
+</style>

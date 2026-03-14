@@ -1,0 +1,63 @@
+<section class="error-section">
+  <div class="page-width">
+    <div class="error-section__content">
+      <h1 class="error-section__title">404</h1>
+      <p class="error-section__message">Page not found</p>
+      <p class="error-section__description">The page you requested does not exist.</p>
+      <a href="{{ routes.root_url }}" class="error-section__link button button--primary">
+        Continue shopping
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.error-section {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.error-section__content {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.error-section__title {
+  font-size: 100px;
+  font-weight: 900;
+  margin: 0;
+  line-height: 1;
+  color: #000000;
+}
+
+.error-section__message {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 20px 0 10px;
+  color: #000000;
+}
+
+.error-section__description {
+  font-size: 16px;
+  color: #666666;
+  margin: 0 0 30px;
+}
+
+.error-section__link {
+  display: inline-block;
+  padding: 16px 40px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 768px) {
+  .error-section__title {
+    font-size: 80px;
+  }
+  
+  .error-section__message {
+    font-size: 20px;
+  }
+}
+</style>

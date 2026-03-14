@@ -1,0 +1,135 @@
+<footer class="footer">
+  <div class="page-width">
+    <div class="footer__content">
+      <!-- Newsletter -->
+      <div class="footer__newsletter">
+        <h3 class="footer__newsletter-title">Get on the list</h3>
+        {% form 'customer', class: 'footer__newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="footer__newsletter-field">
+            <input
+              type="email"
+              name="contact[email]"
+              class="footer__newsletter-input"
+              placeholder="Email"
+              required
+            >
+            <button type="submit" class="footer__newsletter-button">OK</button>
+          </div>
+        {% endform %}
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer__bottom">
+        <div class="footer__copyright">
+          &copy; {{ 'now' | date: '%Y' }} <a href="{{ routes.root_url }}">{{ shop.name }}</a>
+        </div>
+        <div class="footer__links">
+          <a href="/policies/terms-of-service" class="footer__link">Terms and Policies</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+.footer {
+  background-color: #ffffff;
+  border-top: 1px solid #e5e5e5;
+  padding: 40px 0 20px;
+  margin-top: 60px;
+}
+
+.footer__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.footer__newsletter {
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.footer__newsletter-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 15px;
+  text-transform: none;
+  color: #000000;
+}
+
+.footer__newsletter-form {
+  width: 100%;
+}
+
+.footer__newsletter-field {
+  display: flex;
+  gap: 10px;
+}
+
+.footer__newsletter-input {
+  flex: 1;
+  padding: 12px 15px;
+  border: 1px solid #e5e5e5;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+.footer__newsletter-input:focus {
+  outline: none;
+  border-color: #000000;
+}
+
+.footer__newsletter-button {
+  padding: 12px 25px;
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.footer__newsletter-button:hover {
+  opacity: 0.8;
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid #e5e5e5;
+  font-size: 13px;
+  color: #666666;
+}
+
+.footer__copyright a {
+  color: #000000;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer__link {
+  color: #000000;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer__link:hover {
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 768px) {
+  .footer__bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
+</style>

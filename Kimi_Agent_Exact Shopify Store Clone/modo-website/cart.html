@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopping Cart - Modo</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-wrapper">
+      <nav class="header-nav">
+        <ul class="header-menu">
+          <li><a href="index.html" class="header-menu-item">Home</a></li>
+          <li><a href="catalog.html" class="header-menu-item">Catalog</a></li>
+          <li><a href="contact.html" class="header-menu-item">Contact</a></li>
+          <li class="has-dropdown">
+            <a href="collections.html" class="header-menu-item">Shop by collection</a>
+            <div class="dropdown">
+              <ul class="dropdown-menu">
+                <li><a href="collection-belts.html">Belts</a></li>
+                <li><a href="collection-earbuds.html">Earbuds</a></li>
+                <li><a href="collection-hats.html">Hats</a></li>
+                <li><a href="collection-iphone.html">iPhone Accessories</a></li>
+                <li><a href="collection-men.html">Men's Accessories</a></li>
+                <li><a href="collection-shavers.html">Shavers</a></li>
+                <li><a href="collection-wallets.html">Wallets</a></li>
+                <li><a href="collection-watches.html">Watches</a></li>
+                <li><a href="collection-women.html">Women's Accessories</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-logo">
+        <a href="index.html" class="logo-link">
+          <span class="logo-text">Modo</span>
+        </a>
+      </div>
+      <div class="header-icons">
+        <button class="header-icon search-icon" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+        <a href="login.html" class="header-icon account-icon" aria-label="Account">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+        <a href="cart.html" class="header-icon cart-icon" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="language-selector">
+      <span class="language-label">Language:</span>
+      <div class="language-options">
+        <button class="language-btn active">English</button>
+        <a href="#" class="language-btn">العربية</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <nav class="mobile-nav">
+      <ul class="mobile-menu-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html">Catalog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="collections.html">Shop by collection</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Cart Section -->
+  <main>
+    <section class="cart-page">
+      <div class="page-width">
+        <h1 class="cart-title">Your Shopping Cart</h1>
+
+        <!-- Empty Cart State -->
+        <div id="emptyCart" class="cart-empty" style="display: none;">
+          <p class="cart-empty-text">Your cart is empty</p>
+          <p class="cart-empty-account">
+            Have an account? <a href="login.html">Log in</a> to check out faster.
+          </p>
+          <a href="index.html" class="button button-primary">Continue shopping</a>
+        </div>
+
+        <!-- Cart with Items -->
+        <div id="cartWithItems">
+          <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically inserted here -->
+          </div>
+
+          <div class="cart-footer">
+            <div class="cart-note">
+              <label for="CartNote" class="cart-note-label">Order notes</label>
+              <textarea id="CartNote" class="cart-note-input" placeholder="Special instructions for your order..."></textarea>
+            </div>
+
+            <div class="cart-summary">
+              <div class="cart-subtotal">
+                <span class="cart-subtotal-label">Subtotal</span>
+                <span class="cart-subtotal-price" id="cartSubtotal">LE 0.00</span>
+              </div>
+              <p class="cart-taxes">Shipping calculated at checkout.</p>
+              <button type="button" class="cart-checkout" onclick="alert('Checkout feature coming soon!');">Check out</button>
+              <a href="index.html" class="cart-continue">Continue shopping</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- You May Also Like -->
+        <div class="cart-related">
+          <div class="cart-related-header">
+            <h2 class="cart-related-title">You may also like...</h2>
+            <a href="catalog.html" class="cart-related-link">View all</a>
+          </div>
+          <div class="products-grid">
+            <div class="product-card">
+              <div class="product-image-wrapper">
+                <a href="product-audemar-black.html">
+                  <img src="https://i.imgur.com/audemarblack.jpg" alt="AUDEMAR PIGUET BLACK DIAL MEN" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>A</div>'">
+                </a>
+                <div class="product-actions">
+                  <a href="product-audemar-black.html" class="btn-choose">Choose</a>
+                </div>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title"><a href="product-audemar-black.html">AUDEMAR PIGUET BLACK DIAL MEN</a></h3>
+                <div class="product-price">
+                  <span class="current-price">LE 650.00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image-wrapper">
+                <span class="sale-badge">Sale</span>
+                <a href="product-audemar-white.html">
+                  <img src="https://i.imgur.com/audemarwhite.jpg" alt="AUDEMAR PIGUET WHITE DIAL MEN" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>A</div>'">
+                </a>
+                <div class="product-actions">
+                  <button class="btn-add" data-product="audemar-white" data-price="644">Add</button>
+                </div>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title"><a href="product-audemar-white.html">AUDEMAR PIGUET WHITE DIAL MEN</a></h3>
+                <div class="product-price">
+                  <span class="sale-price">LE 644.00</span>
+                  <span class="regular-price">LE 1,500.00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image-wrapper">
+                <span class="sale-badge">Sale</span>
+                <a href="product-belt.html">
+                  <img src="https://i.imgur.com/belt.jpg" alt="BELT" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>B</div>'">
+                </a>
+                <div class="product-actions">
+                  <a href="product-belt.html" class="btn-choose">Choose</a>
+                </div>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title"><a href="product-belt.html">BELT</a></h3>
+                <div class="product-price">
+                  <span class="sale-price">LE 150.00</span>
+                  <span class="regular-price">LE 250.00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image-wrapper">
+                <span class="sale-badge">Sale</span>
+                <a href="product-bluetooth-headset.html">
+                  <img src="https://i.imgur.com/bluetoothheadset.jpg" alt="Bluetooth Pro Wireless Headset" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>B</div>'">
+                </a>
+                <div class="product-actions">
+                  <button class="btn-add" data-product="bluetooth-headset" data-price="340">Add</button>
+                </div>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title"><a href="product-bluetooth-headset.html">Bluetooth Pro Wireless Headse</a></h3>
+                <div class="product-price">
+                  <span class="sale-price">LE 340.00</span>
+                  <span class="regular-price">LE 400.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="page-width">
+      <div class="footer-content">
+        <div class="footer-newsletter">
+          <h3 class="newsletter-title">Get on the list</h3>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+            <div class="newsletter-field">
+              <input type="email" class="newsletter-input" placeholder="Email" required>
+              <button type="submit" class="newsletter-button">OK</button>
+            </div>
+          </form>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-copyright">
+            &copy; 2026 <a href="index.html">Modo</a>
+          </div>
+          <div class="footer-links">
+            <a href="terms.html" class="footer-link">Terms and Policies</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <div class="whatsapp-float">
+    <a href="https://wa.me/201220597999" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" width="60" height="60">
+        <path fill="#25D366" d="M16 0C7.16 0 0 7.16 0 16c0 2.82.73 5.46 2.02 7.76L0 32l8.36-2.19A15.9 15.9 0 0016 32c8.84 0 16-7.16 16-16S24.84 0 16 0z"/>
+        <path fill="#FFF" d="M24.6 21.42c-.33.93-1.66 1.7-2.3 1.8-.62.1-1.2.14-2.1-.1-.48-.14-1.1-.35-1.88-.68-3.32-1.4-5.48-4.68-5.65-4.9-.16-.2-1.35-1.8-1.35-3.43 0-1.63.85-2.42 1.15-2.75.3-.33.66-.42.88-.42.22 0 .44 0 .63.0.2.0.48-.08.74.57.27.66.92 2.28 1 2.44.1.16.14.35.03.57-.1.21-.16.35-.32.53-.16.18-.33.38-.47.5-.16.14-.32.3-.14.6.18.29.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.5 1.53.32.15.5.13.69-.08.18-.2.8-.93 1.01-1.25.22-.32.43-.26.72-.16.3.1 1.9.9 2.23 1.06.33.16.55.24.63.38.08.14.08.8-.25 1.73z"/>
+      </svg>
+    </a>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Render cart items
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartItemsContainer = document.getElementById('cartItems');
+      const emptyCart = document.getElementById('emptyCart');
+      const cartWithItems = document.getElementById('cartWithItems');
+      const cartSubtotal = document.getElementById('cartSubtotal');
+
+      if (cart.length === 0) {
+        emptyCart.style.display = 'block';
+        cartWithItems.style.display = 'none';
+        return;
+      }
+
+      emptyCart.style.display = 'none';
+      cartWithItems.style.display = 'block';
+
+      let html = '';
+      let total = 0;
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        html += `
+          <div class="cart-item" data-cart-item>
+            <div class="cart-item-image">
+              ${item.image ? `<img src="${item.image}" alt="${item.title}">` : `<div class="cart-item-placeholder">${item.title.charAt(0)}</div>`}
+            </div>
+            <div class="cart-item-details">
+              <h3 class="cart-item-title"><a href="product-${item.id}.html">${item.title}</a></h3>
+              <div class="cart-item-price">
+                <span class="cart-item-current-price">LE ${item.price.toFixed(2)}</span>
+              </div>
+            </div>
+            <div class="cart-item-quantity">
+              <button type="button" class="cart-qty-btn" data-qty-decrease data-item-key="${item.id}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+              <input type="number" class="cart-qty-input" value="${item.quantity}" min="0" data-item-key="${item.id}" readonly>
+              <button type="button" class="cart-qty-btn" data-qty-increase data-item-key="${item.id}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="cart-item-total">LE ${itemTotal.toFixed(2)}</div>
+            <button type="button" class="cart-item-remove" data-remove-item data-item-key="${item.id}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        `;
+      });
+
+      cartItemsContainer.innerHTML = html;
+      cartSubtotal.textContent = 'LE ' + total.toFixed(2);
+
+      // Re-bind events
+      document.querySelectorAll('[data-qty-decrease]').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const key = this.getAttribute('data-item-key');
+          const cart = JSON.parse(localStorage.getItem('cart')) || [];
+          const item = cart.find(i => i.id === key);
+          if (item && item.quantity > 1) {
+            item.quantity--;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            ModoCart.updateCartCount();
+          } else if (item && item.quantity === 1) {
+            const newCart = cart.filter(i => i.id !== key);
+            localStorage.setItem('cart', JSON.stringify(newCart));
+            renderCart();
+            ModoCart.updateCartCount();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-qty-increase]').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const key = this.getAttribute('data-item-key');
+          const cart = JSON.parse(localStorage.getItem('cart')) || [];
+          const item = cart.find(i => i.id === key);
+          if (item) {
+            item.quantity++;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            ModoCart.updateCartCount();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-remove-item]').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const key = this.getAttribute('data-item-key');
+          const cart = JSON.parse(localStorage.getItem('cart')) || [];
+          const newCart = cart.filter(i => i.id !== key);
+          localStorage.setItem('cart', JSON.stringify(newCart));
+          renderCart();
+          ModoCart.updateCartCount();
+        });
+      });
+    }
+
+    // Render cart on page load
+    document.addEventListener('DOMContentLoaded', renderCart);
+  </script>
+</body>
+</html>

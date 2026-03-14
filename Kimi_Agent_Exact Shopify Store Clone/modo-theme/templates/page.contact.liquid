@@ -1,0 +1,148 @@
+<section class="contact-section">
+  <div class="page-width">
+    <h1 class="contact-section__title">{{ page.title }}</h1>
+    
+    <div class="contact-section__content">
+      {% form 'contact', class: 'contact-form' %}
+        {% if form.posted_successfully? %}
+          <div class="contact-form__success">
+            Thank you for contacting us. We'll get back to you soon.
+          </div>
+        {% endif %}
+        
+        {% if form.errors %}
+          <div class="contact-form__errors">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+        
+        <div class="contact-form__field">
+          <label for="ContactName" class="contact-form__label">Name</label>
+          <input
+            type="text"
+            id="ContactName"
+            name="contact[name]"
+            class="contact-form__input"
+            required
+          >
+        </div>
+        
+        <div class="contact-form__field">
+          <label for="ContactEmail" class="contact-form__label">Email</label>
+          <input
+            type="email"
+            id="ContactEmail"
+            name="contact[email]"
+            class="contact-form__input"
+            required
+          >
+        </div>
+        
+        <div class="contact-form__field">
+          <label for="ContactPhone" class="contact-form__label">Phone</label>
+          <input
+            type="tel"
+            id="ContactPhone"
+            name="contact[phone]"
+            class="contact-form__input"
+          >
+        </div>
+        
+        <div class="contact-form__field">
+          <label for="ContactMessage" class="contact-form__label">Message</label>
+          <textarea
+            id="ContactMessage"
+            name="contact[body]"
+            class="contact-form__textarea"
+            required
+          ></textarea>
+        </div>
+        
+        <button type="submit" class="contact-form__submit button button--primary">
+          Send Message
+        </button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+<style>
+.contact-section {
+  padding: 40px 0;
+}
+
+.contact-section__title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 30px;
+  text-align: center;
+  color: #000000;
+}
+
+.contact-section__content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-form__success {
+  padding: 15px;
+  background: #d4edda;
+  color: #155724;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.contact-form__errors {
+  padding: 15px;
+  background: #f8d7da;
+  color: #721c24;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.contact-form__field {
+  margin-bottom: 20px;
+}
+
+.contact-form__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #000000;
+}
+
+.contact-form__input,
+.contact-form__textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #e5e5e5;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+.contact-form__input:focus,
+.contact-form__textarea:focus {
+  outline: none;
+  border-color: #000000;
+}
+
+.contact-form__textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-form__submit {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 768px) {
+  .contact-section__title {
+    font-size: 24px;
+  }
+}
+</style>

@@ -1,0 +1,547 @@
+<section class="product-section" data-section-type="product" data-product-handle="{{ product.handle }}">
+  <div class="page-width">
+    <div class="product">
+      <!-- Product Media -->
+      <div class="product__media-wrapper">
+        <div class="product__media">
+          {% if product.featured_image != blank %}
+            <div class="product__media-slider" data-product-media-slider>
+              {% for image in product.images %}
+                <div class="product__media-slide{% if forloop.first %} is-active{% endif %}">
+                  <img
+                    src="{{ image | image_url: width: 800 }}"
+                    alt="{{ image.alt | escape }}"
+                    class="product__media-image"
+                    loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    width="{{ image.width }}"
+                    height="{{ image.height }}"
+                  >
+                </div>
+              {% endfor %}
+            </div>
+            
+            {% if product.images.size > 1 %}
+              <div class="product__media-nav">
+                <button type="button" class="product__media-btn product__media-btn--prev" data-media-prev>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <span class="product__media-counter">
+                  <span data-current-slide>1</span> / <span data-total-slides>{{ product.images.size }}</span>
+                </span>
+                <button type="button" class="product__media-btn product__media-btn--next" data-media-next>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+            {% endif %}
+          {% else %}
+            <div class="product__media-placeholder">
+              {{ product.title | slice: 0 }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      
+      <!-- Product Info -->
+      <div class="product__info-wrapper">
+        <div class="product__info">
+          <h1 class="product__title">{{ product.title }}</h1>
+          
+          <div class="product__price">
+            {% if product.compare_at_price > product.price %}
+              <span class="product__sale-price">{{ product.price | money }}</span>
+              <span class="product__regular-price">{{ product.compare_at_price | money }}</span>
+            {% else %}
+              <span class="product__current-price">{{ product.price | money }}</span>
+            {% endif %}
+          </div>
+          
+          <p class="product__shipping-note">Shipping calculated at checkout.</p>
+          
+          {% form 'product', product, class: 'product__form', data-product-form: '' %}
+            {% unless product.has_only_default_variant %}
+              <div class="product__variants">
+                {% for option in product.options_with_values %}
+                  <fieldset class="product__option">
+                    <legend class="product__option-name">{{ option.name }}</legend>
+                    <div class="product__option-values">
+                      {% for value in option.values %}
+                        <label class="product__option-label">
+                          <input
+                            type="radio"
+                            name="{{ option.name }}"
+                            value="{{ value }}"
+                            {% if option.selected_value == value %}checked{% endif %}
+                            class="product__option-input visually-hidden"
+                          >
+                          <span class="product__option-value">{{ value }}</span>
+                        </label>
+                      {% endfor %}
+                    </div>
+                  </fieldset>
+                {% endfor %}
+              </div>
+            {% endunless %}
+            
+            <select name="id" class="product__variant-select visually-hidden" data-variant-select>
+              {% for variant in product.variants %}
+                <option
+                  value="{{ variant.id }}"
+                  {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                  {% unless variant.available %}disabled{% endunless %}
+                  data-price="{{ variant.price }}"
+                  data-compare-price="{{ variant.compare_at_price }}"
+                >
+                  {{ variant.title }} - {{ variant.price | money }}
+                </option>
+              {% endfor %}
+            </select>
+            
+            <div class="product__quantity">
+              <button type="button" class="product__quantity-btn product__quantity-btn--decrease" data-quantity-decrease>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+              <input
+                type="number"
+                name="quantity"
+                value="1"
+                min="1"
+                class="product__quantity-input"
+                data-quantity-input
+              >
+              <button type="button" class="product__quantity-btn product__quantity-btn--increase" data-quantity-increase>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+            
+            <button
+              type="submit"
+              name="add"
+              class="product__add-to-cart button button--primary"
+              data-add-to-cart
+              {% unless product.available %}disabled{% endunless %}
+            >
+              <span data-add-to-cart-text>
+                {% if product.available %}
+                  {{ 'products.product.add_to_cart' | t }}
+                {% else %}
+                  {{ 'products.product.sold_out' | t }}
+                {% endif %}
+              </span>
+            </button>
+            
+            {{ form | payment_button }}
+          {% endform %}
+        </div>
+      </div>
+    </div>
+    
+    <!-- Related Products -->
+    {% if section.settings.show_related_products %}
+      <div class="product__related">
+        <h2 class="product__related-title">Goes well with...</h2>
+        <div class="product__related-grid">
+          {% assign related_collection = product.collections.first %}
+          {% if related_collection != blank %}
+            {% for related_product in related_collection.products limit: 4 %}
+              {% unless related_product.handle == product.handle %}
+                {% render 'product-card', product: related_product %}
+              {% endunless %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+    
+    <!-- Reviews Section -->
+    <div class="product__reviews">
+      <h2 class="product__reviews-title">مراجعات العملاء</h2>
+      <div class="product__reviews-content">
+        <p>كن أول من يكتب مراجعة</p>
+        <button type="button" class="button button--secondary">كتابة مراجعة</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.product-section {
+  padding: 40px 0;
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.product__media-wrapper {
+  position: relative;
+}
+
+.product__media {
+  position: relative;
+  background-color: #f5f5f5;
+}
+
+.product__media-slider {
+  position: relative;
+  padding-bottom: 100%;
+  overflow: hidden;
+}
+
+.product__media-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.product__media-slide.is-active {
+  opacity: 1;
+}
+
+.product__media-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product__media-placeholder {
+  padding-bottom: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  font-weight: 700;
+  color: #cccccc;
+  background-color: #f5f5f5;
+}
+
+.product__media-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+}
+
+.product__media-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.product__media-btn:hover {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.product__media-counter {
+  font-size: 14px;
+  color: #666666;
+}
+
+.product__info-wrapper {
+  padding-top: 20px;
+}
+
+.product__title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 15px;
+  color: #000000;
+}
+
+.product__price {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.product__sale-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.product__regular-price {
+  font-size: 18px;
+  font-weight: 400;
+  color: #999999;
+  text-decoration: line-through;
+}
+
+.product__current-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.product__shipping-note {
+  font-size: 14px;
+  color: #666666;
+  margin: 0 0 25px;
+}
+
+.product__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.product__variants {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.product__option {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.product__option-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-transform: capitalize;
+}
+
+.product__option-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.product__option-label {
+  cursor: pointer;
+}
+
+.product__option-value {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid #e5e5e5;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.product__option-input:checked + .product__option-value {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.product__option-input:disabled + .product__option-value {
+  opacity: 0.5;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.product__quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e5e5e5;
+  width: fit-content;
+}
+
+.product__quantity-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.product__quantity-btn:hover {
+  background: #f5f5f5;
+}
+
+.product__quantity-input {
+  width: 60px;
+  height: 44px;
+  text-align: center;
+  border: none;
+  border-left: 1px solid #e5e5e5;
+  border-right: 1px solid #e5e5e5;
+  font-size: 14px;
+  -moz-appearance: textfield;
+}
+
+.product__quantity-input::-webkit-outer-spin-button,
+.product__quantity-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.product__add-to-cart {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.product__add-to-cart:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+.product__add-to-cart:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+}
+
+.product__related {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.product__related-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 25px;
+  color: #000000;
+}
+
+.product__related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product__reviews {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.product__reviews-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 20px;
+  color: #000000;
+}
+
+.product__reviews-content {
+  text-align: center;
+  padding: 40px;
+  background: #f5f5f5;
+}
+
+.product__reviews-content p {
+  margin: 0 0 15px;
+  color: #666666;
+}
+
+@media screen and (max-width: 990px) {
+  .product {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .product__related-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .product__title {
+    font-size: 22px;
+  }
+  
+  .product__sale-price,
+  .product__current-price {
+    font-size: 20px;
+  }
+  
+  .product__related-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Media slider
+  const slider = document.querySelector('[data-product-media-slider]');
+  const prevBtn = document.querySelector('[data-media-prev]');
+  const nextBtn = document.querySelector('[data-media-next]');
+  const currentSlideEl = document.querySelector('[data-current-slide]');
+  
+  if (slider && prevBtn && nextBtn) {
+    const slides = slider.querySelectorAll('.product__media-slide');
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+    
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === index);
+      });
+      if (currentSlideEl) {
+        currentSlideEl.textContent = index + 1;
+      }
+    }
+    
+    prevBtn.addEventListener('click', function() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      showSlide(currentSlide);
+    });
+    
+    nextBtn.addEventListener('click', function() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      showSlide(currentSlide);
+    });
+  }
+  
+  // Quantity selector
+  const quantityInput = document.querySelector('[data-quantity-input]');
+  const decreaseBtn = document.querySelector('[data-quantity-decrease]');
+  const increaseBtn = document.querySelector('[data-quantity-increase]');
+  
+  if (quantityInput && decreaseBtn && increaseBtn) {
+    decreaseBtn.addEventListener('click', function() {
+      const currentValue = parseInt(quantityInput.value);
+      if (currentValue > 1) {
+        quantityInput.value = currentValue - 1;
+      }
+    });
+    
+    increaseBtn.addEventListener('click', function() {
+      const currentValue = parseInt(quantityInput.value);
+      quantityInput.value = currentValue + 1;
+    });
+  }
+});
+</script>

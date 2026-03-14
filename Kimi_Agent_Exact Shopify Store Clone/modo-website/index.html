@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modo - Fashion Accessories</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-wrapper">
+      <!-- Left Navigation -->
+      <nav class="header-nav">
+        <ul class="header-menu">
+          <li><a href="index.html" class="header-menu-item active">Home</a></li>
+          <li><a href="catalog.html" class="header-menu-item">Catalog</a></li>
+          <li><a href="contact.html" class="header-menu-item">Contact</a></li>
+          <li class="has-dropdown">
+            <a href="collections.html" class="header-menu-item">Shop by collection</a>
+            <div class="dropdown">
+              <ul class="dropdown-menu">
+                <li><a href="collection-belts.html">Belts</a></li>
+                <li><a href="collection-earbuds.html">Earbuds</a></li>
+                <li><a href="collection-hats.html">Hats</a></li>
+                <li><a href="collection-iphone.html">iPhone Accessories</a></li>
+                <li><a href="collection-men.html">Men's Accessories</a></li>
+                <li><a href="collection-shavers.html">Shavers</a></li>
+                <li><a href="collection-wallets.html">Wallets</a></li>
+                <li><a href="collection-watches.html">Watches</a></li>
+                <li><a href="collection-women.html">Women's Accessories</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Logo -->
+      <div class="header-logo">
+        <a href="index.html" class="logo-link">
+          <span class="logo-text">Modo</span>
+        </a>
+      </div>
+
+      <!-- Right Icons -->
+      <div class="header-icons">
+        <button class="header-icon search-icon" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+        <a href="login.html" class="header-icon account-icon" aria-label="Account">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+        <a href="cart.html" class="header-icon cart-icon" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+      <span class="language-label">Language:</span>
+      <div class="language-options">
+        <button class="language-btn active">English</button>
+        <a href="#" class="language-btn">العربية</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <nav class="mobile-nav">
+      <ul class="mobile-menu-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html">Catalog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="collections.html">Shop by collection</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-container">
+        <img src="https://i.imgur.com/8QHqBzG.png" alt="Up to 50% Off Everything" class="hero-image">
+      </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-badges">
+      <div class="page-width">
+        <div class="badges-grid">
+          <div class="badge-item">
+            <span class="badge-icon">🚚</span>
+            <span class="badge-text">Fast Delivery</span>
+          </div>
+          <div class="badge-item">
+            <span class="badge-icon">💵</span>
+            <span class="badge-text">Cash on Delivery</span>
+          </div>
+          <div class="badge-item">
+            <span class="badge-icon">🔄</span>
+            <span class="badge-text">Easy Returns</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Collection -->
+    <section class="collection-grid">
+      <div class="page-width">
+        <h2 class="section-title">Shop by collection</h2>
+        <div class="collections-grid">
+          <a href="collection-belts.html" class="collection-item">
+            <div class="collection-image-wrapper">
+              <img src="https://i.imgur.com/belt1.jpg" alt="Belts" class="collection-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="collection-placeholder" style="display:none">B</div>
+            </div>
+            <h3 class="collection-name">BELTS</h3>
+          </a>
+          <a href="collection-earbuds.html" class="collection-item">
+            <div class="collection-image-wrapper">
+              <img src="https://i.imgur.com/earbuds1.jpg" alt="Earbuds" class="collection-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="collection-placeholder" style="display:none">E</div>
+            </div>
+            <h3 class="collection-name">EARBUDS</h3>
+          </a>
+          <a href="collection-hats.html" class="collection-item">
+            <div class="collection-image-wrapper">
+              <img src="https://i.imgur.com/hat1.jpg" alt="Hats" class="collection-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="collection-placeholder" style="display:none">H</div>
+            </div>
+            <h3 class="collection-name">HATS</h3>
+          </a>
+          <a href="collection-iphone.html" class="collection-item">
+            <div class="collection-image-wrapper">
+              <img src="https://i.imgur.com/iphone1.jpg" alt="iPhone Accessories" class="collection-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="collection-placeholder" style="display:none">I</div>
+            </div>
+            <h3 class="collection-name">iphone accessories</h3>
+          </a>
+          <a href="collection-men.html" class="collection-item">
+            <div class="collection-image-wrapper">
+              <img src="https://i.imgur.com/men1.jpg" alt="Men's Accessories" class="collection-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="collection-placeholder" style="display:none">M</div>
+            </div>
+            <h3 class="collection-name">Men's accessories</h3>
+          </a>
+          <a href="collection-shavers.html" class="collection-item">
+            <div class="collection-image-wrapper">
+              <img src="https://i.imgur.com/shaver1.jpg" alt="Shavers" class="collection-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="collection-placeholder" style="display:none">S</div>
+            </div>
+            <h3 class="collection-name">SHAVERS</h3>
+          </a>
+          <a href="collection-wallets.html" class="collection-item">
+            <div class="collection-image-wrapper">
+              <img src="https://i.imgur.com/wallet1.jpg" alt="Wallets" class="collection-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="collection-placeholder" style="display:none">W</div>
+            </div>
+            <h3 class="collection-name">WALLETS</h3>
+          </a>
+          <a href="collection-watches.html" class="collection-item">
+            <div class="collection-image-wrapper">
+              <img src="https://i.imgur.com/watch1.jpg" alt="Watches" class="collection-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="collection-placeholder" style="display:none">W</div>
+            </div>
+            <h3 class="collection-name">WATCHES</h3>
+          </a>
+          <a href="collection-women.html" class="collection-item">
+            <div class="collection-image-wrapper">
+              <img src="https://i.imgur.com/women1.jpg" alt="Women's Accessories" class="collection-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="collection-placeholder" style="display:none">W</div>
+            </div>
+            <h3 class="collection-name">Women's Accessories</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BELTS Section -->
+    <section class="featured-collection">
+      <div class="page-width">
+        <h2 class="collection-section-title">BELTS</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-lv-belt.html">
+                <img src="https://i.imgur.com/lvbelt.jpg" alt="LV BELT" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>LV</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="lv-belt" data-price="550">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-lv-belt.html">LV BELT</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 550.00</span>
+                <span class="regular-price">LE 750.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-ck-belt.html">
+                <img src="https://i.imgur.com/ckbelt.jpg" alt="Calvin Klein Meridian Belt" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>CK</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-ck-belt.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-ck-belt.html">Calvin Klein Meridian Belt</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 550.00</span>
+                <span class="regular-price">LE 650.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-burberry-belt.html">
+                <img src="https://i.imgur.com/burberrybelt.jpg" alt="Burberry Vanguard Belt" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>B</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-burberry-belt.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-burberry-belt.html">Burberry Vanguard Belt</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 550.00</span>
+                <span class="regular-price">LE 650.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-bt-belt.html">
+                <img src="https://i.imgur.com/btbelt.jpg" alt="BT Tethered Belt" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>BT</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-bt-belt.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-bt-belt.html">BT Tethered Belt</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 550.00</span>
+                <span class="regular-price">LE 650.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-dior-belt.html">
+                <img src="https://i.imgur.com/diorbelt.jpg" alt="DIOR BELT" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>D</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-dior-belt.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-dior-belt.html">DIOR BELT</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 550.00</span>
+                <span class="regular-price">LE 750.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-diesel-belt.html">
+                <img src="https://i.imgur.com/dieselbelt.jpg" alt="DIESL BELT" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>D</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-diesel-belt.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-diesel-belt.html">DIESL BELT</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 550.00</span>
+                <span class="regular-price">LE 750.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-ck-belts.html">
+                <img src="https://i.imgur.com/ckbelts.jpg" alt="CK BELTS" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>CK</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-ck-belts.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-ck-belts.html">CK BELTS</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 199.00</span>
+                <span class="regular-price">LE 550.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-vega-belts.html">
+                <img src="https://i.imgur.com/vegabelts.jpg" alt="vega belts" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>V</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-vega-belts.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-vega-belts.html">vega belts</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 250.00</span>
+                <span class="regular-price">LE 500.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLETS Section -->
+    <section class="featured-collection">
+      <div class="page-width">
+        <h2 class="collection-section-title">WALLETS</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-ck-wallet.html">
+                <img src="https://i.imgur.com/ckwallet.jpg" alt="CK wallet" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>CK</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-ck-wallet.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-ck-wallet.html">CK wallet</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 199.00</span>
+                <span class="regular-price">LE 550.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-burberry-wallet.html">
+                <img src="https://i.imgur.com/burberrywallet.jpg" alt="Burberry Heritage Trio" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>B</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="burberry-wallet" data-price="999">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-burberry-wallet.html">Burberry Heritage Trio(with box)</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 999.00</span>
+                <span class="regular-price">LE 1,500.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <a href="product-burberry-card.html">
+                <img src="https://i.imgur.com/burberrycard.jpg" alt="Burberry Crestfield Card Holder" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>B</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="burberry-card" data-price="250">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-burberry-card.html">Burberry Crestfield Card Holder (with box)</a></h3>
+              <div class="product-price">
+                <span class="current-price">LE 250.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-lacoste-wallet.html">
+                <img src="https://i.imgur.com/lacostewallet.jpg" alt="LACOSTE WALLET" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>L</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-lacoste-wallet.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-lacoste-wallet.html">LACOSTE WALLET</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 199.00</span>
+                <span class="regular-price">LE 500.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HATS Section -->
+    <section class="featured-collection">
+      <div class="page-width">
+        <h2 class="collection-section-title">HATS</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <a href="product-gucci-black-hat.html">
+                <img src="https://i.imgur.com/guccihblack.jpg" alt="gucci black" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>G</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-gucci-black-hat.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-gucci-black-hat.html">gucci black</a></h3>
+              <div class="product-price">
+                <span class="current-price">LE 250.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-dior-hat.html">
+                <img src="https://i.imgur.com/diorhat.jpg" alt="DIOR" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>D</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-dior-hat.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-dior-hat.html">DIOR</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 250.00</span>
+                <span class="regular-price">LE 750.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <a href="product-palm-angles.html">
+                <img src="https://i.imgur.com/palmangles.jpg" alt="PALM ANGLES" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>P</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-palm-angles.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-palm-angles.html">PALM ANGLES</a></h3>
+              <div class="product-price">
+                <span class="current-price">LE 1,000.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <a href="product-gucci-hat.html">
+                <img src="https://i.imgur.com/guccihat.jpg" alt="gucci" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>G</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-gucci-hat.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-gucci-hat.html">gucci</a></h3>
+              <div class="product-price">
+                <span class="current-price">LE 250.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHAVERS Section -->
+    <section class="featured-collection">
+      <div class="page-width">
+        <h2 class="collection-section-title">SHAVERS</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-kemei-shaver.html">
+                <img src="https://i.imgur.com/kemeishaver.jpg" alt="SHAVER kemei ws-t99" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>K</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-kemei-shaver.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-kemei-shaver.html">SHAVER kemei ws-t99</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 299.00</span>
+                <span class="regular-price">LE 1,000.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-vgr-v020.html">
+                <img src="https://i.imgur.com/vgrv020.jpg" alt="VGR Professional Model V-020" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>V</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-vgr-v020.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-vgr-v020.html">VGR Professional Model V-020</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 450.00</span>
+                <span class="regular-price">LE 1,000.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-vgr-v669.html">
+                <img src="https://i.imgur.com/vgrv669.jpg" alt="VGR Professional V-669" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>V</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="vgr-v669" data-price="500">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-vgr-v669.html">VGR Professional – V-669</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 500.00</span>
+                <span class="regular-price">LE 1,500.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-vgr-v390.html">
+                <img src="https://i.imgur.com/vgrv390.jpg" alt="VGR Professional Black V-390" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>V</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="vgr-v390" data-price="290">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-vgr-v390.html">VGR Professional Black (Model V-390)</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 290.00</span>
+                <span class="regular-price">LE 500.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Women's Accessories Section -->
+    <section class="featured-collection">
+      <div class="page-width">
+        <div class="section-header">
+          <h2 class="collection-section-title">Women's Accessories</h2>
+          <a href="collection-women.html" class="view-all-link">View all</a>
+        </div>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <a href="product-lv-women-wallet.html">
+                <img src="https://i.imgur.com/lvwomenwallet.jpg" alt="Louis Vuitton Women Wallet" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>LV</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="lv-women-wallet" data-price="450">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-lv-women-wallet.html">Louis Vuitton Women Wallet</a></h3>
+              <div class="product-price">
+                <span class="current-price">LE 450.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <a href="product-gucci-bag.html">
+                <img src="https://i.imgur.com/guccibag.jpg" alt="GUCCI BAG" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>G</div>'">
+              </a>
+              <div class="product-actions">
+                <a href="product-gucci-bag.html" class="btn-choose">Choose</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-gucci-bag.html">GUCCI BAG</a></h3>
+              <div class="product-price">
+                <span class="current-price">LE 1,199.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <a href="product-dior-bag.html">
+                <img src="https://i.imgur.com/diorbag.jpg" alt="DIOR BAGS" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>D</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="dior-bag" data-price="1250">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-dior-bag.html">DIOR BAGS</a></h3>
+              <div class="product-price">
+                <span class="current-price">LE 1,250.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <a href="product-lv-bag.html">
+                <img src="https://i.imgur.com/lvbag.jpg" alt="LV BAG" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>LV</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="lv-bag" data-price="1250">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-lv-bag.html">LV BAG</a></h3>
+              <div class="product-price">
+                <span class="current-price">LE 1,250.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- iPhone Accessories Section -->
+    <section class="featured-collection">
+      <div class="page-width">
+        <h2 class="collection-section-title">iphone accessories</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-iphone15-case.html">
+                <img src="https://i.imgur.com/iphone15case.jpg" alt="iphone 15 case" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>I</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="iphone15-case" data-price="250">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-iphone15-case.html">iphone 15 case</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 250.00</span>
+                <span class="regular-price">LE 450.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-iphone12-case.html">
+                <img src="https://i.imgur.com/iphone12case.jpg" alt="iphone 12 case" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>I</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="iphone12-case" data-price="250">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-iphone12-case.html">iphone 12 case</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 250.00</span>
+                <span class="regular-price">LE 400.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-iphone-cable.html">
+                <img src="https://i.imgur.com/iphonecable.jpg" alt="IPHONE USB CABLE" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>I</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="iphone-cable" data-price="110">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-iphone-cable.html">IPHONE USB CABLE</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 110.00</span>
+                <span class="regular-price">LE 250.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-phone-grip.html">
+                <img src="https://i.imgur.com/phonegrip.jpg" alt="ELODEK Silicone Phone Sticky Grip" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>E</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="phone-grip" data-price="65">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-phone-grip.html">ELODEK Silicone Phone Sticky Grip</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 65.00</span>
+                <span class="regular-price">LE 79.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EARBUDS Section -->
+    <section class="featured-collection">
+      <div class="page-width">
+        <h2 class="collection-section-title">EARBUDS</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-soundcore.html">
+                <img src="https://i.imgur.com/soundcore.jpg" alt="Soundcore Anker Life P25i" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>S</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="soundcore" data-price="1000">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-soundcore.html">Soundcore Anker Life P25i Wireless Earbuds</a></h3>
+              <div class="product-price">
+                <span class="current-price">LE 1,000.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-bluetooth-headset.html">
+                <img src="https://i.imgur.com/bluetoothheadset.jpg" alt="Bluetooth Pro Wireless Headset" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>B</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="bluetooth-headset" data-price="340">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-bluetooth-headset.html">Bluetooth Pro Wireless Headse</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 340.00</span>
+                <span class="regular-price">LE 400.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Men's Accessories Section -->
+    <section class="featured-collection">
+      <div class="page-width">
+        <h2 class="collection-section-title">Men's accessories</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <a href="product-chain-men.html">
+                <img src="https://i.imgur.com/chainmen.jpg" alt="Jewellery Chain For Men Boys" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>J</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="chain-men" data-price="150">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-chain-men.html">Jewellery Chain For Men Boys</a></h3>
+              <div class="product-price">
+                <span class="current-price">LE 150.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-chain-neck.html">
+                <img src="https://i.imgur.com/chainneck.jpg" alt="Chain Neck Necklace Chains" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>C</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="chain-neck" data-price="150">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-chain-neck.html">Chain Neck Necklace Chains for Men & Boys</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 150.00</span>
+                <span class="regular-price">LE 300.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-chain-necklace.html">
+                <img src="https://i.imgur.com/chainnecklace.jpg" alt="Chain Necklace for Men Women" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>C</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="chain-necklace" data-price="170">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-chain-necklace.html">Chain Necklace for Men Women</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 170.00</span>
+                <span class="regular-price">LE 250.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-chain-pendant.html">
+                <img src="https://i.imgur.com/chainpendant.jpg" alt="Chain Pendant Men's Necklace" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>C</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="chain-pendant" data-price="220">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-chain-pendant.html">Chain Pendant Men's Necklace Jewelry</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 220.00</span>
+                <span class="regular-price">LE 300.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WATCHES Section -->
+    <section class="featured-collection">
+      <div class="page-width">
+        <h2 class="collection-section-title">WATCHES</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-franck-muller.html">
+                <img src="https://i.imgur.com/franckmuller.jpg" alt="FRANCK MULLER RUBBER WATCH BLACK" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>F</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="franck-muller" data-price="1499">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-franck-muller.html">FRANCK MULLER RUBBER WATCH BLACK</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 1,499.00</span>
+                <span class="regular-price">LE 2,500.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-tommy-watch.html">
+                <img src="https://i.imgur.com/tommywatch.jpg" alt="TOMMIE HILFIGIER WATCH" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>T</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="tommy-watch" data-price="1500">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-tommy-watch.html">TOMMIE HILFIGIER WATCH MIRROR ORIGINAL</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 1,500.00</span>
+                <span class="regular-price">LE 3,000.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-rolex-women.html">
+                <img src="https://i.imgur.com/rolexwomen.jpg" alt="ROLEX WHITE DIAL WOMEN" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>R</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="rolex-women" data-price="999">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-rolex-women.html">ROLEX WHITE DIAL WOMEN</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 999.00</span>
+                <span class="regular-price">LE 2,500.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <span class="sale-badge">Sale</span>
+              <a href="product-audemar-white.html">
+                <img src="https://i.imgur.com/audemarwhite.jpg" alt="AUDEMAR PIGUET WHITE DIAL MEN" class="product-image" onerror="this.parentElement.innerHTML='<div class=\'product-placeholder\'>A</div>'">
+              </a>
+              <div class="product-actions">
+                <button class="btn-add" data-product="audemar-white" data-price="644">Add</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title"><a href="product-audemar-white.html">AUDEMAR PIGUET WHITE DIAL MEN</a></h3>
+              <div class="product-price">
+                <span class="sale-price">LE 644.00</span>
+                <span class="regular-price">LE 1,500.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="page-width">
+      <div class="footer-content">
+        <!-- Newsletter -->
+        <div class="footer-newsletter">
+          <h3 class="newsletter-title">Get on the list</h3>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+            <div class="newsletter-field">
+              <input type="email" class="newsletter-input" placeholder="Email" required>
+              <button type="submit" class="newsletter-button">OK</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <div class="footer-copyright">
+            &copy; 2026 <a href="index.html">Modo</a>
+          </div>
+          <div class="footer-links">
+            <a href="terms.html" class="footer-link">Terms and Policies</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float Button -->
+  <div class="whatsapp-float">
+    <a href="https://wa.me/201220597999" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" width="60" height="60">
+        <path fill="#25D366" d="M16 0C7.16 0 0 7.16 0 16c0 2.82.73 5.46 2.02 7.76L0 32l8.36-2.19A15.9 15.9 0 0016 32c8.84 0 16-7.16 16-16S24.84 0 16 0z"/>
+        <path fill="#FFF" d="M24.6 21.42c-.33.93-1.66 1.7-2.3 1.8-.62.1-1.2.14-2.1-.1-.48-.14-1.1-.35-1.88-.68-3.32-1.4-5.48-4.68-5.65-4.9-.16-.2-1.35-1.8-1.35-3.43 0-1.63.85-2.42 1.15-2.75.3-.33.66-.42.88-.42.22 0 .44 0 .63.0.2.0.48-.08.74.57.27.66.92 2.28 1 2.44.1.16.14.35.03.57-.1.21-.16.35-.32.53-.16.18-.33.38-.47.5-.16.14-.32.3-.14.6.18.29.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.5 1.53.32.15.5.13.69-.08.18-.2.8-.93 1.01-1.25.22-.32.43-.26.72-.16.3.1 1.9.9 2.23 1.06.33.16.55.24.63.38.08.14.08.8-.25 1.73z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Cart Notification -->
+  <div class="cart-notification" id="cartNotification">
+    <span class="notification-text">Item added to cart!</span>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

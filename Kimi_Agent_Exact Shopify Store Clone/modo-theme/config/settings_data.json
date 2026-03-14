@@ -1,0 +1,24 @@
+{
+  "current": {
+    "colors_text": "#000000",
+    "colors_background": "#FFFFFF",
+    "colors_primary": "#000000",
+    "colors_sale": "#FF0000",
+    "colors_sale_badge": "#000000",
+    "type_header_font": "helvetica_n4",
+    "type_body_font": "helvetica_n4",
+    "social_whatsapp": "201220597999",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo_text": "Modo"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    }
+  }
+}

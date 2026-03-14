@@ -1,0 +1,59 @@
+{
+  "general": {
+    "search": {
+      "search": "Search",
+      "no_results": "No results found",
+      "results_for": "Results for"
+    },
+    "navigation": {
+      "menu": "Menu",
+      "close": "Close"
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "Skip to content",
+    "refresh_page": "Refreshing page",
+    "link_messages": {
+      "new_window": "Opens in a new window"
+    }
+  },
+  "sections": {
+    "header": {
+      "announcement": "Announcement",
+      "menu": "Menu"
+    },
+    "featured_collection": {
+      "view_all": "View all"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Shopping Cart",
+      "empty": "Your cart is empty",
+      "have_an_account": "Have an account?",
+      "to_checkout_faster": "to check out faster.",
+      "continue_shopping": "Continue shopping",
+      "subtotal": "Subtotal",
+      "taxes_and_shipping_at_checkout": "Shipping calculated at checkout.",
+      "checkout": "Check out",
+      "note": "Order notes",
+      "remove": "Remove"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Account"
+    },
+    "login": {
+      "title": "Log in"
+    }
+  }
+}

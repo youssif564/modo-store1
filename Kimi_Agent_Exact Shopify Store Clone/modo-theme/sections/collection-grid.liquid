@@ -1,0 +1,179 @@
+<section class="collection-grid" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    {% if section.settings.title != blank %}
+      <h2 class="collection-grid__title">{{ section.settings.title }}</h2>
+    {% endif %}
+    
+    <div class="collection-grid__container">
+      {% for block in section.blocks %}
+        {% assign collection = collections[block.settings.collection] %}
+        {% if collection != blank %}
+          <a href="{{ collection.url }}" class="collection-grid__item" {{ block.shopify_attributes }}>
+            <div class="collection-grid__image-wrapper">
+              {% if collection.image != blank %}
+                <img
+                  src="{{ collection.image | image_url: width: 400 }}"
+                  alt="{{ collection.title | escape }}"
+                  class="collection-grid__image"
+                  loading="lazy"
+                  width="{{ collection.image.width }}"
+                  height="{{ collection.image.height }}"
+                >
+              {% elsif collection.products.first != blank %}
+                <img
+                  src="{{ collection.products.first.featured_image | image_url: width: 400 }}"
+                  alt="{{ collection.title | escape }}"
+                  class="collection-grid__image"
+                  loading="lazy"
+                  width="{{ collection.products.first.featured_image.width }}"
+                  height="{{ collection.products.first.featured_image.height }}"
+                >
+              {% else %}
+                <div class="collection-grid__placeholder">
+                  {{ collection.title | slice: 0 }}
+                </div>
+              {% endif %}
+            </div>
+            <h3 class="collection-grid__item-title">{{ collection.title }}</h3>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+.collection-grid {
+  padding: 40px 0;
+  background-color: #ffffff;
+}
+
+.collection-grid__title {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 30px;
+  text-transform: capitalize;
+  color: #000000;
+}
+
+.collection-grid__container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.collection-grid__item {
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.collection-grid__item:hover {
+  transform: translateY(-5px);
+}
+
+.collection-grid__image-wrapper {
+  position: relative;
+  padding-bottom: 100%;
+  background-color: #f5f5f5;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.collection-grid__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.collection-grid__item:hover .collection-grid__image {
+  transform: scale(1.05);
+}
+
+.collection-grid__placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 700;
+  color: #cccccc;
+  background-color: #f5f5f5;
+}
+
+.collection-grid__item-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 12px 0 0;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+@media screen and (max-width: 990px) {
+  .collection-grid__container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .collection-grid__container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  
+  .collection-grid__title {
+    font-size: 20px;
+  }
+  
+  .collection-grid__item-title {
+    font-size: 12px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Shop by collection"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Grid",
+      "settings": {
+        "title": "Shop by collection"
+      }
+    }
+  ]
+}
+{% endschema %}

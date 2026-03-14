@@ -1,0 +1,224 @@
+/* Theme-specific styles */
+
+/* Notification */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 10000;
+  transform: translateX(150%);
+  transition: transform 0.3s ease;
+}
+
+.notification--show {
+  transform: translateX(0);
+}
+
+.notification--error {
+  background: #ff0000;
+}
+
+/* Content for Layout */
+.content-for-layout {
+  min-height: 50vh;
+}
+
+/* Section spacing */
+.section {
+  margin-bottom: 0;
+}
+
+/* Focus none for main content */
+.focus-none:focus {
+  outline: none;
+}
+
+/* List menu */
+.list-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Customer account styles */
+.customer-account {
+  padding: 40px 0;
+}
+
+.customer-account__title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+/* Search styles */
+.search-section {
+  padding: 40px 0;
+}
+
+.search-section__title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+/* Page styles */
+.page-section {
+  padding: 40px 0;
+}
+
+.page-section__title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+/* Contact page */
+.contact-section {
+  padding: 40px 0;
+}
+
+.contact-section__title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.contact-form {
+  max-width: 600px;
+}
+
+.contact-form__field {
+  margin-bottom: 20px;
+}
+
+.contact-form__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.contact-form__input,
+.contact-form__textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #e5e5e5;
+  font-size: 14px;
+}
+
+.contact-form__input:focus,
+.contact-form__textarea:focus {
+  outline: none;
+  border-color: #000000;
+}
+
+.contact-form__textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* Policy pages */
+.policy-section {
+  padding: 40px 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.policy-section__title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.policy-section__content {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.policy-section__content h2 {
+  font-size: 20px;
+  margin: 30px 0 15px;
+}
+
+.policy-section__content p {
+  margin-bottom: 15px;
+}
+
+/* Loading states */
+.loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid #e5e5e5;
+  border-top-color: #000000;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Mobile optimizations */
+@media screen and (max-width: 768px) {
+  .notification {
+    left: 15px;
+    right: 15px;
+    top: auto;
+    bottom: 80px;
+    transform: translateY(150%);
+  }
+  
+  .notification--show {
+    transform: translateY(0);
+  }
+}
+
+/* Print styles */
+@media print {
+  .header,
+  .footer,
+  .whatsapp-float,
+  .notification {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+  }
+  
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+}

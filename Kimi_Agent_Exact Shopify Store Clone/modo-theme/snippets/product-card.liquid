@@ -1,0 +1,212 @@
+<div class="product-card" data-product-card>
+  <div class="product-card__image-wrapper">
+    {% if product.compare_at_price > product.price %}
+      <span class="product-card__badge">Sale</span>
+    {% endif %}
+    
+    <a href="{{ product.url }}" class="product-card__link">
+      <div class="product-card__slideshow" data-product-slideshow>
+        {% if product.featured_image != blank %}
+          <img
+            src="{{ product.featured_image | image_url: width: 400 }}"
+            alt="{{ product.featured_image.alt | escape }}"
+            class="product-card__image"
+            loading="lazy"
+            width="{{ product.featured_image.width }}"
+            height="{{ product.featured_image.height }}"
+          >
+        {% else %}
+          <div class="product-card__placeholder">{{ product.title | slice: 0 }}</div>
+        {% endif %}
+      </div>
+    </a>
+    
+    <div class="product-card__actions">
+      {% if product.variants.size > 1 %}
+        <a href="{{ product.url }}" class="product-card__btn product-card__btn--choose">
+          Choose
+        </a>
+      {% else %}
+        <button
+          type="button"
+          class="product-card__btn product-card__btn--add"
+          data-add-to-cart
+          data-product-id="{{ product.variants.first.id }}"
+        >
+          Add
+        </button>
+      {% endif %}
+    </div>
+  </div>
+  
+  <div class="product-card__info">
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+    
+    <div class="product-card__price">
+      {% if product.compare_at_price > product.price %}
+        <span class="product-card__sale-price">{{ product.price | money }}</span>
+        <span class="product-card__regular-price">{{ product.compare_at_price | money }}</span>
+      {% else %}
+        <span class="product-card__current-price">{{ product.price | money }}</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+.product-card {
+  position: relative;
+}
+
+.product-card__image-wrapper {
+  position: relative;
+  padding-bottom: 100%;
+  background-color: #f5f5f5;
+  overflow: hidden;
+}
+
+.product-card__link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.product-card__slideshow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.product-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.product-card:hover .product-card__image {
+  transform: scale(1.05);
+}
+
+.product-card__placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 700;
+  color: #cccccc;
+  background-color: #f5f5f5;
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  z-index: 2;
+}
+
+.product-card__actions {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+.product-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.product-card__btn--add {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.product-card__btn--add:hover {
+  background-color: #333333;
+}
+
+.product-card__btn--choose {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+.product-card__btn--choose:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.product-card__info {
+  padding: 12px 0;
+}
+
+.product-card__title {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.product-card__title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.product-card__title a:hover {
+  text-decoration: underline;
+}
+
+.product-card__price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.product-card__sale-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.product-card__regular-price {
+  font-size: 13px;
+  font-weight: 400;
+  color: #999999;
+  text-decoration: line-through;
+}
+
+.product-card__current-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+}
+</style>
